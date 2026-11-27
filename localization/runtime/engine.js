@@ -324,6 +324,20 @@
         document.addEventListener('click', function(ev) {
             var t = ev && ev.target;
             if (!t || !t.closest) return;
+            if (t.closest('[class*="model-picker"], .composer-unified-dropdown, .composer-unified-context-menu-item')) {
+                try { XiuZheng_MoXing_XuanZeQi(); } catch (eMp) {}
+                try {
+                    var miaoShuXiang = document.querySelectorAll('.composer-unified-context-menu-item');
+                    for (var mx = 0; mx < miaoShuXiang.length; mx++) FanYi_MoXing_MiaoShu_Gen(miaoShuXiang[mx]);
+                } catch (eMp0) {}
+                try { SaoMiao_SuoYou_CaiDan(); } catch (eMp2) {}
+                try {
+                    var modelMenus = document.querySelectorAll('.ui-menu');
+                    for (var mi = 0; mi < modelMenus.length; mi++) FanYi_UI_CaiDan(modelMenus[mi]);
+                } catch (eMp3) {}
+                ChuFa_CaiDan_FanYi();
+                return;
+            }
             if (t.closest('.context-view, .monaco-menu, .ui-menu, [role="menu"]')) {
                 try { SaoMiao_SuoYou_CaiDan(); } catch (e3) {}
                 return;
@@ -1803,6 +1817,7 @@
                     } catch (eCd) {}
                 }
                 if (cdTarget && (cdTarget.nodeType === Node.TEXT_NODE || cdTarget.nodeType === Node.ELEMENT_NODE)) {
+                    try { FanYi_MoXing_MiaoShu_JieDian(cdTarget); } catch (eMs) {}
                     TianJia_DaiChuLi(cdTarget);
                 }
                 continue;
@@ -1825,6 +1840,7 @@
                     if (!uiDuiHua && JieDian_You_UI_DuiHua(node)) uiDuiHua = true;
                     if (!cursorSheZhi && JieDian_You_Cursor_SheZhi(node)) cursorSheZhi = true;
                     if (!cssInspector && JieDian_You_Css_Inspector(node)) cssInspector = true;
+                    try { FanYi_MoXing_MiaoShu_JieDian(node); } catch (eMs2) {}
                     if (!piLiang && (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE)) {
                         TianJia_DaiChuLi(node);
                     }
@@ -3741,7 +3757,9 @@
             '[class*="model-picker"], [class*="premium-model"], [class*="upgrade"], ' +
             '[class*="prompt-barmode"], .prompt-bar-dropdown-trigger, ' +
             '[class*="mode-picker"], [class*="agent-mode"], ' +
-            '.monaco-menu, .monaco-menu-container, [role="menu"], [role="menuitem"]'
+            '.monaco-menu, .monaco-menu-container, [role="menu"], [role="menuitem"], ' +
+            '.ui-menu, .ui-menu__content, .ui-menu__item-description, ' +
+            '.composer-unified-context-menu-item, .composer-unified-dropdown'
         );
         BianLi_XiaLa_WenBen(scopes, false);
         var caiDanGen = document.querySelectorAll('.context-view, .monaco-menu-container, .monaco-menu');
@@ -3765,14 +3783,123 @@
         XiuZheng_XiaLaKuang_MianBan();
     }
 
+    var MoXing_MiaoShu_YingWen = 'Balanced quality and speed, recommended for most tasks';
+    var MoXing_MiaoShu_ZhongWen = '质量与速度均衡，适合大多数任务';
+
+    function AnZhuang_MoXing_MiaoShu_YangShi() {
+        if (document.getElementById('cursor-localization-model-desc')) return;
+        var style = document.createElement('style');
+        style.id = 'cursor-localization-model-desc';
+        style.textContent =
+            '.composer-unified-context-menu-item .text-menu-foreground.whitespace-normal:not([data-cursor-zh]){' +
+            'color:transparent!important}' +
+            '.composer-unified-context-menu-item .text-menu-foreground.whitespace-normal[data-cursor-zh]{' +
+            'color:var(--cursor-text-primary)}';
+        (document.head || document.documentElement).appendChild(style);
+    }
+
+    function FanYi_MoXing_MiaoShu_WenBen_JieDian(node) {
+        if (!node || node.nodeType !== 3) return;
+        var raw = node.textContent || '';
+        if (!raw) return;
+        var pel = node.parentElement;
+        if (raw.indexOf(MoXing_MiaoShu_YingWen) !== -1) {
+            node.textContent = raw.split(MoXing_MiaoShu_YingWen).join(MoXing_MiaoShu_ZhongWen);
+            if (pel && pel.setAttribute) pel.setAttribute('data-cursor-zh', '1');
+            return;
+        }
+        if (raw.indexOf(MoXing_MiaoShu_ZhongWen) !== -1 && pel && pel.setAttribute) {
+            pel.setAttribute('data-cursor-zh', '1');
+        }
+    }
+
+    function FanYi_MoXing_MiaoShu_Gen(root) {
+        if (!root) return;
+        if (root.nodeType === 3) {
+            FanYi_MoXing_MiaoShu_WenBen_JieDian(root);
+            return;
+        }
+        if (root.nodeType !== 1) return;
+        var walker;
+        try { walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null); } catch (e) { return; }
+        var tnode;
+        while ((tnode = walker.nextNode())) FanYi_MoXing_MiaoShu_WenBen_JieDian(tnode);
+    }
+
+    function FanYi_MoXing_MiaoShu_JieDian(node) {
+        if (!node) return;
+        if (node.nodeType === 3) {
+            FanYi_MoXing_MiaoShu_WenBen_JieDian(node);
+            return;
+        }
+        if (node.nodeType !== 1) return;
+        var cls = '';
+        try { cls = typeof node.className === 'string' ? node.className : ''; } catch (e0) { cls = ''; }
+        var zhiJie = cls.indexOf('composer-unified-context-menu') !== -1 || cls.indexOf('composer-unified-dropdown') !== -1;
+        if (!zhiJie) {
+            if (node.childElementCount > 120) return;
+            var xiang = null;
+            try { xiang = node.querySelector && node.querySelector('.composer-unified-context-menu-item'); } catch (e1) {}
+            if (xiang) {
+                FanYi_MoXing_MiaoShu_Gen(node);
+                return;
+            }
+            var wen = '';
+            try { wen = node.textContent || ''; } catch (e2) { return; }
+            if (wen.length > 800) return;
+            if (wen.indexOf(MoXing_MiaoShu_YingWen) === -1 && wen.indexOf(MoXing_MiaoShu_ZhongWen) === -1) return;
+        }
+        FanYi_MoXing_MiaoShu_Gen(node);
+    }
+
+    function Shi_MoXing_CaiDan_JieDian(node) {
+        if (!node) return false;
+        if (node.nodeType === 3) {
+            var t = node.textContent || '';
+            if (t.length > 200) return false;
+            if (t.indexOf('Search models') !== -1) return true;
+            if (t.indexOf('Balanced quality and speed') !== -1) return true;
+            if (t.indexOf('recommended for most tasks') !== -1) return true;
+            node = node.parentElement;
+        }
+        if (!node || node.nodeType !== 1 || !node.closest) return false;
+        try {
+            if (node.closest(
+                '[class*="model-picker"], .ui-menu, .ui-menu__content, .ui-menu__item-description, ' +
+                '.composer-unified-context-menu-item, .composer-unified-dropdown'
+            )) return true;
+        } catch (e) {}
+        return false;
+    }
+
     function AnZhuang_SheZhi_XiaLa_GuanCha() {
+        try { AnZhuang_MoXing_MiaoShu_YangShi(); } catch (eStyle) {}
         if (window.__cursorSheZhiXiaLaObs) return;
         var root = document.body;
         var debounce = null;
-        var obs = new MutationObserver(function() {
+        var obs = new MutationObserver(function(mutations) {
+            var liJi = false;
+            if (mutations) {
+                for (var i = 0; i < mutations.length && !liJi; i++) {
+                    var m = mutations[i];
+                    if (Shi_MoXing_CaiDan_JieDian(m.target)) { liJi = true; break; }
+                    var added = m.addedNodes;
+                    if (!added) continue;
+                    for (var j = 0; j < added.length; j++) {
+                        if (Shi_MoXing_CaiDan_JieDian(added[j])) { liJi = true; break; }
+                    }
+                }
+            }
+            if (liJi) {
+                try { XiuZheng_MoXing_XuanZeQi(); } catch (e) {}
+                try {
+                    var miaoShuXiang = document.querySelectorAll('.composer-unified-context-menu-item');
+                    for (var mx = 0; mx < miaoShuXiang.length; mx++) FanYi_MoXing_MiaoShu_Gen(miaoShuXiang[mx]);
+                } catch (eMs) {}
+            }
             if (debounce) clearTimeout(debounce);
             debounce = setTimeout(function() {
-                try { XiuZheng_XiaLaKuang_MianBan(); } catch (e) {}
+                try { XiuZheng_XiaLaKuang_MianBan(); } catch (e2) {}
             }, 70);
         });
         try {
