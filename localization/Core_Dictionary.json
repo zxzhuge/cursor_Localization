@@ -1354,6 +1354,54 @@
           "当 Agent 完成回复时播放提示音"
         ],
         [
+          "Status Chimes",
+          "状态提示音"
+        ],
+        [
+          "Task Sent",
+          "任务已发送"
+        ],
+        [
+          "Plays when a task is sent.",
+          "发送任务时播放。"
+        ],
+        [
+          "Plays when a task is sent",
+          "发送任务时播放"
+        ],
+        [
+          "Result Arrives",
+          "结果到达"
+        ],
+        [
+          "Plays when a result arrives after silence.",
+          "静默后结果到达时播放。"
+        ],
+        [
+          "Plays when a result arrives after silence",
+          "静默后结果到达时播放"
+        ],
+        [
+          "Needs Decision",
+          "需要决策"
+        ],
+        [
+          "Plays when the agent needs a decision.",
+          "智能体需要决策时播放。"
+        ],
+        [
+          "Plays when the agent needs a decision",
+          "智能体需要决策时播放"
+        ],
+        [
+          "Plays when an error occurs.",
+          "发生错误时播放。"
+        ],
+        [
+          "Plays when an error occurs",
+          "发生错误时播放"
+        ],
+        [
           "Notification Sound",
           "通知声音"
         ],
@@ -2678,6 +2726,14 @@
         [
           "Voice chat",
           "语音对话"
+        ],
+        [
+          "Talk with your agents out loud. Turn this off to hide voice chat everywhere you use Cursor.",
+          "与智能体进行语音对话。关闭后，将在所有使用 Cursor 的地方隐藏语音对话。"
+        ],
+        [
+          "Talk with your agents out loud. Turn this off to hide voice chat everywhere you use Cursor",
+          "与智能体进行语音对话。关闭后，将在所有使用 Cursor 的地方隐藏语音对话"
         ],
         [
           "Voice chat in progress",
@@ -7344,6 +7400,38 @@
         [
           "Play a sound when Agent completes or needs attention",
           "当智能体完成或需要关注时播放提示音"
+        ],
+        [
+          "Status Chimes",
+          "状态提示音"
+        ],
+        [
+          "Task Sent",
+          "任务已发送"
+        ],
+        [
+          "Plays when a task is sent.",
+          "发送任务时播放。"
+        ],
+        [
+          "Result Arrives",
+          "结果到达"
+        ],
+        [
+          "Plays when a result arrives after silence.",
+          "静默后结果到达时播放。"
+        ],
+        [
+          "Needs Decision",
+          "需要决策"
+        ],
+        [
+          "Plays when the agent needs a decision.",
+          "智能体需要决策时播放。"
+        ],
+        [
+          "Plays when an error occurs.",
+          "发生错误时播放。"
         ],
         [
           "Approvals & Execution for commands, MCP and more",
