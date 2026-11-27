@@ -1,6 +1,6 @@
 {
   "description": "Cursor 通用界面主词典。修改后重新运行 Cursor_Localization_Tool.py 注入生效。",
-  "updatedAt": "2026-10-17",
+  "updatedAt": "2026-11-27",
   "sections": [
     {
       "id": "左侧导航栏",
@@ -5364,6 +5364,22 @@
         [
           "Add or search model",
           "添加或搜索模型"
+        ],
+        [
+          "Projects",
+          "项目"
+        ],
+        [
+          "Coordinator effort",
+          "协调器强度"
+        ],
+        [
+          "A new Project's coordinator starts at this effort. You can change it in the chat's model picker.",
+          "新项目的协调器将以此强度启动。您可以在聊天的模型选择器中更改。"
+        ],
+        [
+          "A new Project's coordinator starts at this effort. You can change it in the chat's model picker",
+          "新项目的协调器将以此强度启动。您可以在聊天的模型选择器中更改"
         ],
         [
           "View All Models",
