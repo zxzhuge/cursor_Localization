@@ -1273,6 +1273,15 @@
           "选中代码时显示[添加到聊天]和[快速编辑]按钮"
         ],
         [
+          "Show the Add to Chat button when selecting code",
+          "选中代码时显示[添加到聊天]按钮"
+        ],
+        [
+          "Show the Add to Chat button when selecting code.",
+          "选中代码时显示[添加到聊天]按钮。"
+        ],
+
+        [
           "Inline Editing & Terminal",
           "内联编辑与终端"
         ],
