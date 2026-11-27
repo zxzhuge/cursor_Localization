@@ -1441,6 +1441,14 @@
           "安装和加载扩展时验证扩展签名"
         ],
         [
+          "Verify extension signatures when installing and loading extensions. May require an editor restart to take effect.",
+          "安装和加载扩展时验证扩展签名。可能需要重启编辑器才能生效。"
+        ],
+        [
+          "May require an editor restart to take effect.",
+          "可能需要重启编辑器才能生效。"
+        ],
+        [
           "Reset \\\"Don\\u2019t Ask Again\\\" Dialogs",
           "重置「不再询问」对话框"
         ],
