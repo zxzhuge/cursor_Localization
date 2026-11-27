@@ -1,6 +1,6 @@
 {
   "description": "下拉框/快速选择/悬停等文本节点片段替换（FanYi_XiaLa_WenBen、TiHuan_WenBenJieDian_SuiPian）。修改后重新运行 Cursor_Localization_Tool.py 注入生效。",
-  "updatedAt": "2026-06-06",
+  "updatedAt": "2026-11-27",
   "entries": [
     [
       "Reset to default",
@@ -849,6 +849,30 @@
     [
       "Cursor-Managed Worktrees",
       "Cursor 管理的工作树"
+    ],
+    [
+      "Manage Origin Settings",
+      "管理 Origin 设置"
+    ],
+    [
+      "Mark Agent commits as co-authored by Cursor",
+      "将 Agent 提交标记为 Cursor 共同作者"
+    ],
+    [
+      "No Cursor-managed worktrees on this machine.",
+      "这台机器上没有由 Cursor 管理的工作树。"
+    ],
+    [
+      "No Cursor-managed worktrees on this machine",
+      "这台机器上没有由 Cursor 管理的工作树"
+    ],
+    [
+      "否 Cursor-managed worktrees on this machine.",
+      "这台机器上没有由 Cursor 管理的工作树。"
+    ],
+    [
+      "否 Cursor-managed worktrees on this machine",
+      "这台机器上没有由 Cursor 管理的工作树"
     ],
     [
       "Third-Party Imports",

@@ -2620,6 +2620,14 @@
           "将 Agent 提交标记为'使用 Cursor 制作'"
         ],
         [
+          "Mark Agent commits as co-authored by Cursor",
+          "将 Agent 提交标记为 Cursor 共同作者"
+        ],
+        [
+          "Mark Agent commits as co-authored by Cursor.",
+          "将 Agent 提交标记为 Cursor 共同作者。"
+        ],
+        [
           "PR Attribution",
           "PR 署名"
         ],
@@ -2634,6 +2642,14 @@
         [
           "Preferred PR destination",
           "首选 PR 打开位置"
+        ],
+        [
+          "Manage Origin Settings",
+          "管理 Origin 设置"
+        ],
+        [
+          "Manage Origin settings",
+          "管理 Origin 设置"
         ],
         [
           "Choose where PR links open across web, the desktop app and IDE.",
@@ -4788,6 +4804,18 @@
         [
           "No Cursor-managed worktrees on this machine.",
           "这台机器上没有由 Cursor 管理的工作树。"
+        ],
+        [
+          "No Cursor-managed worktrees on this machine",
+          "这台机器上没有由 Cursor 管理的工作树"
+        ],
+        [
+          "否 Cursor-managed worktrees on this machine.",
+          "这台机器上没有由 Cursor 管理的工作树。"
+        ],
+        [
+          "否 Cursor-managed worktrees on this machine",
+          "这台机器上没有由 Cursor 管理的工作树"
         ],
         [
           "Learn about codebase indexing",

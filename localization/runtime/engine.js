@@ -933,6 +933,13 @@
             node.textContent = text.substring(0, autoIdx) + '自动' + text.substring(autoIdx + 4);
             return;
         }
+        // 避免独立文本节点 "No" 被译成「否」后留下「否 Cursor-managed worktrees...」残句
+        if (trimmed === 'No') {
+            try {
+                var noCtx = (node.parentElement && node.parentElement.textContent) || '';
+                if (/worktree/i.test(noCtx)) return;
+            } catch (e) {}
+        }
 
         if (Shi_QuickInput_QuYu(node.parentElement)) {
             if (YiFanYi_ZhuTi_Ming(trimmed)) return;
@@ -3717,6 +3724,12 @@
                 if (combo && /send\s+right\s+away/i.test(combo.textContent || '')) return;
             } catch (e) {}
         }
+        if (trimmed === 'No') {
+            try {
+                var noXiaLaCtx = (node.parentElement && node.parentElement.textContent) || '';
+                if (/worktree/i.test(noXiaLaCtx)) return;
+            } catch (e) {}
+        }
         var result = text;
         for (var i = 0; i < XiaLa_MianBan_SuiPian.length; i++) {
             result = result.split(XiaLa_MianBan_SuiPian[i][0]).join(XiaLa_MianBan_SuiPian[i][1]);
@@ -3972,6 +3985,12 @@
             ['Auto Store', '自动存储'],
             ['Partial Matches', '部分匹配'],
             ['Continue Prompt', '继续提示'],
+            ['Manage Origin Settings', '管理 Origin 设置'],
+            ['Mark Agent commits as co-authored by Cursor', '将 Agent 提交标记为 Cursor 共同作者'],
+            ['No Cursor-managed worktrees on this machine.', '这台机器上没有由 Cursor 管理的工作树。'],
+            ['No Cursor-managed worktrees on this machine', '这台机器上没有由 Cursor 管理的工作树'],
+            ['否 Cursor-managed worktrees on this machine.', '这台机器上没有由 Cursor 管理的工作树。'],
+            ['否 Cursor-managed worktrees on this machine', '这台机器上没有由 Cursor 管理的工作树'],
             ['Reset \'Don\'t Ask Again\' Dialogs', '重置「不再询问」对话框'],
             ['Reset "Don\'t Ask Again" Dialogs', '重置「不再询问」对话框'],
             ['See warnings and tips that you\'ve hidden', '查看您已隐藏的警告和提示'],
@@ -3989,6 +4008,18 @@
         }, {
             selector: 'div, span, p, label, h1, h2, h3',
             maxLen: 240
+        });
+        FanYi_SheZhiGen_WenBen_GuiZe(sheZhiGen, [{
+            test: function(text) {
+                return /worktrees on this machine/i.test(text) &&
+                    (text.indexOf('No Cursor-managed') !== -1 || text.indexOf('否 Cursor-managed') !== -1);
+            },
+            apply: function(el) {
+                KeYi_AnQuan_GaiXie_WenBen(el, '这台机器上没有由 Cursor 管理的工作树。', ['worktrees on this machine']);
+            }
+        }], {
+            selector: 'div, span, p, label',
+            maxLen: 120
         });
     }
 

@@ -1,6 +1,6 @@
 {
   "description": "设置页等长句的部分匹配替换（TiHuan_BuFen_WenBen）。勿添加模型介绍/能力描述相关片段（会破坏模型选择器原文）。修改后重新运行 Cursor_Localization_Tool.py 注入生效。",
-  "updatedAt": "2026-07-09",
+  "updatedAt": "2026-11-27",
   "entries": [
     [
       "Embed codebase for improved contextual understanding and knowledge.",
@@ -317,6 +317,30 @@
     [
       "Browse Marketplace",
       "浏览市场"
+    ],
+    [
+      "Manage Origin Settings",
+      "管理 Origin 设置"
+    ],
+    [
+      "Mark Agent commits as co-authored by Cursor",
+      "将 Agent 提交标记为 Cursor 共同作者"
+    ],
+    [
+      "No Cursor-managed worktrees on this machine.",
+      "这台机器上没有由 Cursor 管理的工作树。"
+    ],
+    [
+      "No Cursor-managed worktrees on this machine",
+      "这台机器上没有由 Cursor 管理的工作树"
+    ],
+    [
+      "否 Cursor-managed worktrees on this machine.",
+      "这台机器上没有由 Cursor 管理的工作树。"
+    ],
+    [
+      "否 Cursor-managed worktrees on this machine",
+      "这台机器上没有由 Cursor 管理的工作树"
     ]
   ]
 }

@@ -99,7 +99,8 @@
         SUI_PIAN: [
             'Automation Profile', 'Natural Language Search', 'Auto Resume', 'Partial Matches', 'Continue Prompt',
             '自动mation', 'Use with caution', 'Skip symlinks', 'cursorignore', '符号链接', 'cursor-settings',
-            "Don't Ask Again", 'Hidden Dialogs', 'hidden dialogs'
+            "Don't Ask Again", 'Hidden Dialogs', 'hidden dialogs',
+            'Manage Origin Settings', 'co-authored by Cursor', 'Cursor-managed worktrees', 'worktrees on this machine'
         ],
         ZHANG_HU: ['Current Plan', 'Resets on', 'Included Usage', 'Resets', 'Window Restoration', 'Last Used Windows', 'Cursor Models', 'Other Models', 'Default Model', 'Adjust Plan', 'Usage limits reset', 'Search Cursor settings', '免费版', 'Manage', 'CURRENT']
     };
