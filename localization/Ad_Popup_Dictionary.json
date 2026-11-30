@@ -701,6 +701,10 @@
     [
       "Please open a folder to use background agents",
       "请打开文件夹以使用后台智能体"
+    ],
+    [
+      "Message copied to clipboard",
+      "消息已复制到剪贴板"
     ]
   ]
 }
